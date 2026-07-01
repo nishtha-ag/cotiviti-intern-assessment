@@ -1,0 +1,28 @@
+EPISODE EP-001   billed: PROC-1001
+
+  Billed code : PROC-1001
+  Verdict     : SUPPORTED
+  Reasoning   : The documentation collectively supports the billed code, as both documents describe a laparoscopic appendectomy performed on the patient.
+    - evidence [procedure_note] (OK: exact, ratio=1.0): "Patient underwent laparoscopic appendectomy for acute appendicitis. Procedure completed without complication."
+    - evidence [discharge_summary] (OK: exact, ratio=1.0): "Post-operative recovery following appendectomy was uneventful. Patient discharged in stable condition."
+
+EPISODE EP-002   billed: PROC-1002
+
+  Billed code : PROC-1002
+  Verdict     : UNSUPPORTED
+  Reasoning   : Billed code is PROC-1002 (colonoscopy); the documents only describe colonoscopy as a finding, not a procedure. The description of the procedure in Document 1 and Document 2 does not match the billed code.
+
+EPISODE EP-003   billed: PROC-1005
+
+  Billed code : PROC-1005
+  Verdict     : CONTRADICTION
+  Reasoning   : Document 1 indicates a knee arthroscopy, while Document 2 states no surgical procedure was performed.
+    - evidence [procedure_note] (OK: exact, ratio=1.0): "Left knee arthroscopy performed for meniscal repair."
+    - evidence [discharge_summary] (OK: exact, ratio=1.0): "No surgical procedure was performed during this admission. Patient managed conservatively with physical therapy."
+
+EPISODE EP-004   billed: PROC-1004
+
+  Billed code : PROC-1004
+  Verdict     : UNSUPPORTED
+  Reasoning   : Billed code is PROC-1004 (chest x-ray); the documents only describe imaging being reviewed during the stay, which does not support a chest x-ray procedure.
+
